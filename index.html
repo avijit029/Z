@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zinopha</title>
+  <meta name="description" content="Zinopha — welcome page." />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* Brand colours taken from the Zinopha logo */
+      --blue: #0a4bb5;
+      --violet: #5b1fa8;
+      --purple: #8a2be2;
+      --plum: #6d0f87;
+      --orange: #ff7a1a;
+      --brand-gradient: linear-gradient(90deg, var(--blue) 0%, var(--violet) 35%, var(--plum) 65%, var(--orange) 100%);
+      --mark-gradient: linear-gradient(135deg, #3d0670 0%, var(--purple) 70%, #a63cf5 100%);
+
+      --bg: #ffffff;
+      --bg-soft: #f7f4fc;
+      --text: #1d1530;
+      --muted: #5e5873;
+      --border: #e9e3f3;
+      --radius: 18px;
+      --max: 1120px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    /* Logo PNGs have a white background — multiply blends it away on light surfaces */
+    .logo-img { mix-blend-mode: multiply; }
+    .container { max-width: var(--max); margin: 0 auto; padding: 0 20px; }
+    .gradient-text {
+      background: var(--brand-gradient);
+      -webkit-background-clip: text; background-clip: text;
+      color: transparent;
+    }
+
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 72px; gap: 16px; }
+    .nav .brand img { height: 34px; width: auto; }
+    .nav ul { display: flex; gap: 30px; list-style: none; align-items: center; }
+    .nav ul a { color: var(--muted); font-size: 0.95rem; font-weight: 500; transition: color .2s; }
+    .nav ul a:hover { color: var(--violet); }
+
+    /* Buttons */
+    .btn {
+      display: inline-block; padding: 13px 28px; border-radius: 999px;
+      font-weight: 600; font-size: 0.98rem; border: 2px solid transparent;
+      transition: transform .2s ease, box-shadow .2s ease; cursor: pointer; font-family: inherit;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn.primary {
+      background: var(--brand-gradient) border-box; color: #fff;
+      box-shadow: 0 10px 24px -10px rgba(91, 31, 168, 0.6);
+    }
+    .btn.primary:hover { box-shadow: 0 14px 30px -10px rgba(91, 31, 168, 0.7); }
+    .btn.ghost { border-color: var(--violet); color: var(--violet); background: #fff; }
+    .nav .btn { padding: 9px 20px; font-size: 0.9rem; }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      background:
+        radial-gradient(600px 400px at 85% 20%, rgba(166, 60, 245, 0.14), transparent 70%),
+        radial-gradient(500px 360px at 10% 90%, rgba(10, 75, 181, 0.10), transparent 70%),
+        radial-gradient(400px 300px at 95% 95%, rgba(255, 122, 26, 0.10), transparent 70%);
+    }
+    .hero-inner {
+      display: grid; grid-template-columns: 1.15fr 0.85fr; align-items: center; gap: 48px;
+      padding: 96px 20px 88px;
+    }
+    .eyebrow {
+      display: inline-block; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--violet);
+      background: var(--bg-soft); border: 1px solid var(--border);
+      padding: 6px 14px; border-radius: 999px; margin-bottom: 22px;
+    }
+    .hero h1 {
+      font-size: clamp(2.3rem, 5.4vw, 3.9rem);
+      line-height: 1.1; letter-spacing: -0.02em; font-weight: 800; margin-bottom: 20px;
+    }
+    .hero p { color: var(--muted); font-size: 1.12rem; max-width: 540px; margin-bottom: 34px; }
+    .btns { display: flex; gap: 14px; flex-wrap: wrap; }
+    .hero-mark { display: grid; place-items: center; }
+    .hero-mark img {
+      width: min(380px, 80%);
+      animation: float 6s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-14px); }
+    }
+    @media (prefers-reduced-motion: reduce) { .hero-mark img { animation: none; } }
+
+    /* Sections */
+    section { padding: 88px 0; }
+    section.soft { background: var(--bg-soft); }
+    .section-head { text-align: center; max-width: 640px; margin: 0 auto 48px; }
+    .section-head h2 { font-size: clamp(1.7rem, 3.4vw, 2.3rem); font-weight: 700; margin-bottom: 10px; line-height: 1.25; }
+    .section-head p { color: var(--muted); }
+
+    .about-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+    .stat {
+      text-align: center; padding: 30px 20px; border-radius: var(--radius);
+      background: #fff; border: 1px solid var(--border);
+    }
+    .stat strong { display: block; font-size: 2.3rem; font-weight: 800; line-height: 1.2; }
+    .stat span { color: var(--muted); font-size: 0.95rem; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; }
+    .card {
+      background: #fff; border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 30px;
+      transition: transform .25s ease, box-shadow .25s ease, border-color .25s;
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 40px -22px rgba(91, 31, 168, 0.45);
+      border-color: #d9c8f2;
+    }
+    .card .icon {
+      width: 50px; height: 50px; border-radius: 14px; display: grid; place-items: center;
+      background: var(--mark-gradient); color: #fff; font-weight: 700; font-size: 1.15rem;
+      margin-bottom: 18px;
+    }
+    .card:nth-child(2) .icon { background: linear-gradient(135deg, var(--blue), var(--violet)); }
+    .card:nth-child(3) .icon { background: linear-gradient(135deg, var(--plum), var(--orange)); }
+    .card h3 { margin-bottom: 8px; font-size: 1.15rem; font-weight: 600; }
+    .card p { color: var(--muted); font-size: 0.95rem; }
+
+    /* CTA band */
+    .cta {
+      background: var(--brand-gradient); color: #fff; border-radius: 26px;
+      padding: 56px 32px; text-align: center;
+    }
+    .cta h2 { font-size: clamp(1.6rem, 3.2vw, 2.2rem); margin-bottom: 10px; }
+    .cta p { opacity: 0.9; margin-bottom: 26px; }
+    .cta .btn { background: #fff; color: var(--violet); }
+
+    /* Contact */
+    .contact-wrap { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 48px; align-items: start; }
+    .contact-wrap h2 { font-size: clamp(1.7rem, 3.4vw, 2.3rem); margin-bottom: 12px; line-height: 1.25; }
+    .contact-wrap > div > p { color: var(--muted); margin-bottom: 20px; }
+    form {
+      display: grid; gap: 14px; background: #fff; padding: 30px;
+      border-radius: var(--radius); border: 1px solid var(--border);
+    }
+    input, textarea {
+      width: 100%; padding: 13px 15px; font: inherit; font-size: 0.95rem; color: var(--text);
+      background: var(--bg-soft); border: 1px solid var(--border); border-radius: 12px;
+    }
+    input:focus, textarea:focus { outline: 2px solid var(--purple); outline-offset: 1px; background: #fff; }
+    textarea { min-height: 130px; resize: vertical; }
+    #form-msg { color: var(--violet); font-weight: 600; min-height: 1.5em; }
+
+    footer { border-top: 1px solid var(--border); padding: 36px 0; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .footer-inner img { height: 28px; width: auto; }
+    .footer-inner small { color: var(--muted); font-size: 0.88rem; }
+
+    @media (max-width: 860px) {
+      .hero-inner { grid-template-columns: 1fr; text-align: center; padding: 64px 20px; gap: 32px; }
+      .hero p { margin-left: auto; margin-right: auto; }
+      .btns { justify-content: center; }
+      .hero-mark { order: -1; }
+      .hero-mark img { width: min(200px, 55%); }
+      .contact-wrap { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .nav ul li:not(:last-child) { display: none; }
+      .nav .brand img { height: 28px; }
+      section { padding: 64px 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand" aria-label="Zinopha home">
+        <img class="logo-img" src="assets/logo-trim.png" alt="Zinopha" />
+      </a>
+      <nav>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#features">Services</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="#contact" class="btn primary">Get started</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="container hero-inner">
+        <div>
+          <span class="eyebrow">Welcome to Zinopha</span>
+          <h1>Ideas that move <span class="gradient-text">your brand forward</span></h1>
+          <p>A short, clear line about what Zinopha does and who it's for. Replace this text with your own tagline.</p>
+          <div class="btns">
+            <a href="#contact" class="btn primary">Get in touch</a>
+            <a href="#features" class="btn ghost">Explore services</a>
+          </div>
+        </div>
+        <div class="hero-mark">
+          <img class="logo-img" src="assets/mark-trim.png" alt="" aria-hidden="true" />
+        </div>
+      </div>
+    </div>
+
+    <section id="about" class="soft">
+      <div class="container">
+        <div class="section-head">
+          <h2>About <span class="gradient-text">Zinopha</span></h2>
+          <p>Tell visitors your story: what you do, why it matters, and what makes you different.</p>
+        </div>
+        <div class="about-grid">
+          <div class="stat"><strong class="gradient-text">10+</strong><span>Years of experience</span></div>
+          <div class="stat"><strong class="gradient-text">200+</strong><span>Happy clients</span></div>
+          <div class="stat"><strong class="gradient-text">24/7</strong><span>Support</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="container">
+        <div class="section-head">
+          <h2>What we offer</h2>
+          <p>Three highlights worth knowing about.</p>
+        </div>
+        <div class="grid">
+          <div class="card">
+            <div class="icon">01</div>
+            <h3>Service one</h3>
+            <p>Describe your first key offering or benefit here.</p>
+          </div>
+          <div class="card">
+            <div class="icon">02</div>
+            <h3>Service two</h3>
+            <p>Describe your second key offering or benefit here.</p>
+          </div>
+          <div class="card">
+            <div class="icon">03</div>
+            <h3>Service three</h3>
+            <p>Describe your third key offering or benefit here.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding-top: 0;">
+      <div class="container">
+        <div class="cta">
+          <h2>Ready to work with Zinopha?</h2>
+          <p>Let's talk about what we can build together.</p>
+          <a href="#contact" class="btn">Start a conversation</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="soft">
+      <div class="container contact-wrap">
+        <div>
+          <h2>Get in <span class="gradient-text">touch</span></h2>
+          <p>Send a message and we'll get back to you soon.</p>
+        </div>
+        <form id="contact-form">
+          <input type="text" name="name" placeholder="Your name" required />
+          <input type="email" name="email" placeholder="Your email" required />
+          <textarea name="message" placeholder="Your message" required></textarea>
+          <button type="submit" class="btn primary">Send message</button>
+          <div id="form-msg" role="status"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <img class="logo-img" src="assets/logo-trim.png" alt="Zinopha" />
+      <small>© <span id="year"></span> Zinopha™. All rights reserved.</small>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    document.getElementById('contact-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      document.getElementById('form-msg').textContent = 'Thanks! Your message has been noted.';
+      this.reset();
+    });
+  </script>
+</body>
+</html>

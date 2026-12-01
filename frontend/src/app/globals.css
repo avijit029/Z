@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+/* Zinopha brand tokens — taken from the logo */
+@theme {
+  --color-brand-blue: #0a4bb5;
+  --color-brand-violet: #5b1fa8;
+  --color-brand-purple: #8a2be2;
+  --color-brand-plum: #6d0f87;
+  --color-brand-orange: #ff7a1a;
+  --color-brand-deep: #1a0b3a;
+
+  --color-ink: #1d1530;
+  --color-muted: #5e5873;
+  --color-line: #e9e3f3;
+  --color-soft: #f7f4fc;
+
+  --font-sans: var(--font-poppins), system-ui, sans-serif;
+
+  --animate-marquee: marquee 32s linear infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-msg-in: msg-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-hub-pulse: hub-pulse 1.6s ease-out infinite;
+
+  @keyframes msg-in {
+    from { opacity: 0; transform: translateY(10px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  --animate-travel: travel 0.9s cubic-bezier(0.45, 0, 0.2, 1) both;
+  @keyframes travel {
+    from { offset-distance: 0%; opacity: 1; }
+    90% { opacity: 1; }
+    to { offset-distance: 100%; opacity: 0; }
+  }
+  @keyframes hub-pulse {
+    0% { transform: scale(1); opacity: 0.55; }
+    100% { transform: scale(1.9); opacity: 0; }
+  }
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-14px); }
+  }
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body {
+    background: #fff;
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+@utility bg-brand-gradient {
+  background-image: linear-gradient(90deg, #0a4bb5 0%, #5b1fa8 35%, #6d0f87 65%, #ff7a1a 100%);
+}
+@utility bg-mark-gradient {
+  background-image: linear-gradient(135deg, #3d0670 0%, #8a2be2 70%, #a63cf5 100%);
+}
+@utility text-gradient {
+  background-image: linear-gradient(90deg, #0a4bb5 0%, #5b1fa8 35%, #6d0f87 65%, #ff7a1a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+@utility bg-hero-glow {
+  background-image:
+    radial-gradient(640px 420px at 85% 15%, rgba(166, 60, 245, 0.16), transparent 70%),
+    radial-gradient(520px 380px at 5% 85%, rgba(10, 75, 181, 0.12), transparent 70%),
+    radial-gradient(420px 320px at 95% 95%, rgba(255, 122, 26, 0.12), transparent 70%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee, .animate-float, .animate-hub-pulse { animation: none; }
+  .animate-msg-in { animation: none; }
+}
+
+@utility bg-cta-gradient {
+  background-image: linear-gradient(90deg, #0a4bb5 0%, #4a23b0 55%, #6a1fc0 100%);
+}
+@utility bg-hero-pastel {
+  background-color: #f8f6ff;
+  background-image:
+    radial-gradient(900px 600px at 0% 20%, rgba(138, 43, 226, 0.10), transparent 65%),
+    radial-gradient(800px 520px at 100% 0%, rgba(255, 122, 26, 0.13), transparent 60%),
+    radial-gradient(700px 520px at 100% 100%, rgba(10, 75, 181, 0.10), transparent 65%),
+    radial-gradient(600px 400px at 15% 100%, rgba(255, 196, 140, 0.16), transparent 65%);
+}
+
+@keyframes feed-progress {
+  from { width: 0%; }
+  to { width: 100%; }
+}
+
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+@keyframes beam-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes dash-flow { to { stroke-dashoffset: -20; } }
+@keyframes card-in {
+  from { opacity: 0; transform: translateY(18px) scale(0.96); filter: blur(4px); }
+  to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+@keyframes core-ping {
+  0% { transform: scale(1); opacity: 0.7; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+.cc-spin { animation: spin-slow 14s linear infinite; }
+.cc-spin-rev { animation: spin-slow 22s linear infinite reverse; }
+.cc-sweep { animation: spin-slow 6s linear infinite; }
+.cc-beam { stroke-dasharray: 1; animation: beam-draw 0.8s cubic-bezier(0.6, 0, 0.2, 1) both; }
+.cc-flow { stroke-dasharray: 2 4; animation: dash-flow 0.9s linear infinite; }
+.cc-card-in { animation: card-in 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.cc-ping { animation: core-ping 1.4s ease-out both; }
+@media (prefers-reduced-motion: reduce) {
+  .cc-spin, .cc-spin-rev, .cc-sweep, .cc-flow, .cc-ping { animation: none; }
+  .cc-beam, .cc-card-in { animation-duration: 0.01s; }
+}
+
+/* Roles hub data-flow */
+@keyframes rh-dash { to { stroke-dashoffset: -28; } }
+@keyframes rh-pulse {
+  0% { transform: scale(1); opacity: 0.6; }
+  100% { transform: scale(1.7); opacity: 0; }
+}
+.rh-flow-up { animation: rh-dash 1.2s linear infinite reverse; }
+.rh-flow-in { animation: rh-dash 1.2s linear infinite; }
+.rh-pulse { animation: rh-pulse 2.4s ease-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .rh-flow-up, .rh-flow-in, .rh-pulse { animation: none; }
+}
+
+/* Query popup (Free Trial / Book a demo) */
+.query-dialog[open] { animation: query-in 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.query-dialog[open]::backdrop { animation: query-fade 0.3s ease both; }
+@keyframes query-in { from { opacity: 0; transform: translateY(18px) scale(0.97); } to { opacity: 1; transform: none; } }
+@keyframes query-fade { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .query-dialog[open], .query-dialog[open]::backdrop { animation: none; }
+}

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Poppins } from "next/font/google";
-import { siteConfig } from "@/lib/site";
+import { getContent } from "@/lib/content";
+import { ContentProvider } from "@/lib/content/client";
 import QueryModal from "@/components/QueryModal";
 import "./globals.css";
 
@@ -11,7 +12,9 @@ const poppins = Poppins({
   display: "swap",
 });
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  const siteConfig = (await getContent()).site;
+  return {
   metadataBase: new URL(siteConfig.url),
   title: {
     default: siteConfig.title,
@@ -37,22 +40,25 @@ export const metadata: Metadata = {
   },
   robots: { index: true, follow: true },
 };
+}
 
 export const viewport: Viewport = {
   themeColor: "#5b1fa8",
 };
 
-const organizationJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  name: siteConfig.name,
-  url: siteConfig.url,
-  logo: `${siteConfig.url}/brand/zinopha-logo.png`,
-  email: siteConfig.email,
-  sameAs: Object.values(siteConfig.social),
-};
-
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  const content = await getContent();
+  const siteConfig = content.site;
+  const organizationJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: siteConfig.name,
+    url: siteConfig.url,
+    logo: `${siteConfig.url}/brand/zinopha-logo.png`,
+    email: siteConfig.email,
+    sameAs: Object.values(siteConfig.social),
+  };
+  const shared = { site: content.site, navigation: content.navigation, footer: content.footer, testimonials: content.home.testimonials };
   return (
     // suppressHydrationWarning: browser extensions (e.g. Grammarly) inject attributes
     // into <html>/<body> before React loads. This only silences attribute mismatches
@@ -63,8 +69,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
         />
-        {children}
-        <QueryModal />
+        <ContentProvider value={shared}>
+          {children}
+          <QueryModal />
+        </ContentProvider>
       </body>
     </html>
   );

@@ -4,20 +4,20 @@ import { notFound } from "next/navigation";
 import Cover from "@/components/blog/Cover";
 import PostCard from "@/components/blog/PostCard";
 import { Arrow, Check, Container, PageShell, formatDate } from "@/components/company/ui";
-import { articleBySlug, articles, blogCategoryBySlug, postsIn, allPosts } from "@/lib/blog";
-import { siteConfig } from "@/lib/site";
+import { getContent } from "@/lib/content";
+import { allPostsOf, categoryOf, postsInOf } from "@/lib/content/helpers";
 
 type Props = { params: Promise<{ slug: string }> };
 
 const anchor = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
-export function generateStaticParams() {
-  return articles.map((a) => ({ slug: a.slug }));
+export async function generateStaticParams() {
+  return (await getContent()).articles.map((a) => ({ slug: a.slug }));
 }
-export const dynamicParams = false;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const a = articleBySlug((await params).slug);
+  const slug = (await params).slug;
+  const a = (await getContent()).articles.find((x) => x.slug === slug);
   if (!a) return {};
   return {
     title: a.title,
@@ -28,9 +28,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function ArticlePage({ params }: Props) {
-  const a = articleBySlug((await params).slug);
+  const slug = (await params).slug;
+  const content = await getContent();
+  const siteConfig = content.site;
+  const a = content.articles.find((x) => x.slug === slug);
   if (!a) notFound();
-  const c = blogCategoryBySlug(a.category)!;
+  const c = categoryOf(content, a.category);
+  const allPosts = allPostsOf(content);
+  const postsIn = (s: string) => postsInOf(content, s);
   const url = `${siteConfig.url}/blog/${a.slug}`;
   const related = [...postsIn(a.category), ...allPosts].filter((p, i, arr) => p.href !== `/blog/${a.slug}` && arr.findIndex((x) => x.href === p.href) === i).slice(0, 3);
 
@@ -51,7 +56,7 @@ export default async function ArticlePage({ params }: Props) {
       <section className="px-3 pt-3 sm:px-5 sm:pt-4">
         <div className="relative overflow-hidden rounded-[28px] sm:rounded-[40px]">
           <div className="absolute inset-0">
-            <Cover category={a.category} title={a.title} big className="h-full w-full" />
+            <Cover cat={c} title={a.title} big className="h-full w-full" />
           </div>
           <div className="relative mx-auto max-w-[900px] px-5 py-14 text-white sm:px-10 sm:py-20">
             <nav aria-label="Breadcrumb" className="text-sm text-white/70 sm:text-[15px]">
@@ -162,7 +167,7 @@ export default async function ArticlePage({ params }: Props) {
           <ul className="mt-6 grid gap-5 md:grid-cols-3">
             {related.map((p) => (
               <li key={p.href}>
-                <PostCard p={p} />
+                <PostCard p={p} cat={categoryOf(content, p.category)} />
               </li>
             ))}
           </ul>

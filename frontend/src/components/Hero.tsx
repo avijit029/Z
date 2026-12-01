@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { clientLogos, hero } from "@/lib/site";
+import type { Content } from "@/lib/content";
 import { icons } from "./icons";
 
 // [icon, left %, top %, size(px), colour]
@@ -20,7 +20,7 @@ const orbit: [string, number, number, number, string][] = [
   ["cart", 93, 83, 60, "#ff7a1a"],
 ];
 
-function OrbitCard() {
+function OrbitCard({ hero }: { hero: Content["home"]["hero"] }) {
   const { card, videoUrl } = hero;
   const playProps = videoUrl
     ? { href: videoUrl, target: "_blank", rel: "noopener noreferrer" }
@@ -104,7 +104,7 @@ function BadgeIcon({ i }: { i: number }) {
 
 const logoColors = ["#0a4bb5", "#5b1fa8", "#1d1530", "#ff7a1a", "#6d0f87", "#0a4bb5", "#1d1530", "#8a2be2"];
 
-export default function Hero() {
+export default function Hero({ hero, clientLogos }: { hero: Content["home"]["hero"]; clientLogos: string[] }) {
   const [email, setEmail] = useState("");
 
   function onSubmit(e: React.FormEvent) {
@@ -171,7 +171,7 @@ export default function Hero() {
 
         {/* Right */}
         <div className="space-y-5 lg:pt-2">
-          <OrbitCard />
+          <OrbitCard hero={hero} />
           <div className="flex items-center gap-5 rounded-[22px] border border-brand-violet/20 bg-white/60 p-5 backdrop-blur sm:p-6">
             <RadarIcon />
             <p className="text-sm leading-relaxed text-ink sm:text-[15px]">

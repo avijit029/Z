@@ -2,3 +2,7 @@
 __pycache__/
 *.pyc
 .env
+uploads/
+
+# first admin login (delete after signing in)
+.admin-login

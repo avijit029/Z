@@ -3,8 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Seal from "@/components/company/Seal";
 import { Arrow, Container, CtaBand, Glyph, Heading, PageHero, PageShell, formatDate } from "@/components/company/ui";
-import { pressKit, pressReleases } from "@/lib/company";
-import { siteConfig } from "@/lib/site";
+import { getContent } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Media & Press",
@@ -12,7 +11,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/press" },
 };
 
-export default function PressPage() {
+export default async function PressPage() {
+  const { pressKit, pressReleases, site: siteConfig } = await getContent();
   const [latest, ...older] = pressReleases;
   return (
     <PageShell>

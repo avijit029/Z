@@ -1,10 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { careers, careersEmail } from "@/lib/company";
+import type { Content } from "@/lib/content";
 import { Arrow, Glyph } from "./ui";
 
-export default function RolesBoard() {
+export default function RolesBoard({ roles: allRoles, email: careersEmail }: { roles: Content["jobs"]; email: string }) {
+  const careers = { roles: allRoles };
   const depts = ["All", ...Array.from(new Set(careers.roles.map((r) => r.dept)))];
   const [dept, setDept] = useState("All");
   const roles = careers.roles.filter((r) => dept === "All" || r.dept === dept);

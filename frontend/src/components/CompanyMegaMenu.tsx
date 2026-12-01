@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { companyMenu } from "@/lib/site";
+import { useShared } from "@/lib/content/client";
 import { icons } from "./icons";
 
 function Glyph({ name, className = "" }: { name: string; className?: string }) {
@@ -23,6 +23,7 @@ function Seal({ icon, color }: { icon: string; color: string }) {
 }
 
 export default function CompanyMegaMenu({ onNavigate }: { onNavigate: () => void }) {
+  const { companyMenu } = useShared().navigation;
   return (
     <div className="mx-auto max-w-[780px] overflow-hidden rounded-[28px] bg-white shadow-[0_40px_80px_-30px_rgba(29,21,48,0.45)] ring-1 ring-line">
       {/* company links */}

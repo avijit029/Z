@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import RolesBoard from "@/components/company/RolesBoard";
 import { Container, CtaBand, Glyph, Heading, PageHero, PageShell } from "@/components/company/ui";
-import { careers, careersEmail } from "@/lib/company";
-import { siteConfig } from "@/lib/site";
+import { getContent, type Content } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Careers",
@@ -10,8 +9,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/careers" },
 };
 
-function HiringCard() {
-  const depts = Array.from(new Set(careers.roles.map((r) => r.dept)));
+function HiringCard({ roles }: { roles: Content["jobs"] }) {
+  const depts = Array.from(new Set(roles.map((r) => r.dept)));
   return (
     <div className="relative mx-auto w-full max-w-[400px]">
       <div className="absolute -right-4 -top-4 h-full w-full rotate-[4deg] rounded-[30px] bg-white/40 ring-1 ring-white/70" />
@@ -26,13 +25,13 @@ function HiringCard() {
           </span>
           <Glyph name="briefcase" className="h-6 w-6 text-brand-violet" />
         </div>
-        <p className="mt-6 text-6xl font-bold text-ink">{careers.roles.length}</p>
+        <p className="mt-6 text-6xl font-bold text-ink">{roles.length}</p>
         <p className="text-muted">open positions</p>
         <ul className="mt-6 space-y-2">
           {depts.map((d) => (
             <li key={d} className="flex items-center justify-between rounded-xl bg-soft px-4 py-2.5 text-[15px]">
               <span className="font-medium text-ink">{d}</span>
-              <span className="font-semibold text-brand-violet">{careers.roles.filter((r) => r.dept === d).length}</span>
+              <span className="font-semibold text-brand-violet">{roles.filter((r) => r.dept === d).length}</span>
             </li>
           ))}
         </ul>
@@ -41,7 +40,10 @@ function HiringCard() {
   );
 }
 
-export default function CareersPage() {
+export default async function CareersPage() {
+  const { careers: careersPage, jobs, site: siteConfig } = await getContent();
+  const careers = { ...careersPage, roles: jobs };
+  const careersEmail = careersPage.email;
   return (
     <PageShell
       jsonLd={careers.roles.map((r) => ({
@@ -66,7 +68,7 @@ export default function CareersPage() {
         subtitle={careers.subtitle}
         primary={{ label: "See open roles", href: "#roles" }}
         secondary={{ label: "Life at Zinopha", href: "#perks" }}
-        aside={<HiringCard />}
+        aside={<HiringCard roles={jobs} />}
       />
 
       {/* perks */}
@@ -94,7 +96,7 @@ export default function CareersPage() {
           <Container>
             <Heading eyebrow="Open roles" title="Find your next role" text="Don't see the perfect fit? Send us your CV anyway — we're always meeting great people." />
             <div className="mt-10">
-              <RolesBoard />
+              <RolesBoard roles={jobs} email={careersEmail} />
             </div>
           </Container>
         </div>

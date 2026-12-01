@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import CollectionIndex from "@/components/services/CollectionIndex";
-import { expertiseCollection } from "@/lib/expertise";
+import { getContent } from "@/lib/content";
+import { collectionsOf } from "@/lib/content/helpers";
 
 export const metadata: Metadata = {
   title: "Expertise",
@@ -8,10 +9,11 @@ export const metadata: Metadata = {
   alternates: { canonical: "/expertise" },
 };
 
-export default function ExpertiseIndex() {
+export default async function ExpertiseIndex() {
+  const c = collectionsOf(await getContent()).expertise;
   return (
     <CollectionIndex
-      c={expertiseCollection}
+      c={c}
       title={<>Expertise to <span className="text-gradient">digitalize, launch and grow</span></>}
       text="Modernise how your business runs, take a startup from idea to MVP, or add vetted engineers to your team — with people who have done it many times before."
     />

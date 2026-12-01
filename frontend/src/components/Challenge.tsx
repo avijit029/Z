@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { challenge } from "@/lib/site";
+import { getContent } from "@/lib/content";
 import { icons } from "./icons";
 
 /* ------------------------------------------------------------------ */
@@ -155,7 +155,8 @@ function Iceberg() {
 /* Section                                                             */
 /* ------------------------------------------------------------------ */
 
-export default function Challenge() {
+export default async function Challenge() {
+  const { challenge } = (await getContent()).home;
   return (
     <section className="pb-8 pt-20 sm:pb-10 sm:pt-28">
       <div className="mx-auto w-full max-w-[1440px] px-5 sm:px-8 xl:px-16">

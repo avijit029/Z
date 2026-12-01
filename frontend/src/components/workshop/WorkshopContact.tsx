@@ -3,16 +3,20 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { submitContact } from "@/lib/api";
-import { testimonials } from "@/lib/site";
+import { useShared } from "@/lib/content/client";
 import type { WorkshopContent } from "@/lib/workshop";
 
 function Testimonials() {
+  const { testimonials } = useShared();
   const [i, setI] = useState(0);
+  const count = testimonials.length;
   useEffect(() => {
-    const id = setInterval(() => setI((x) => (x + 1) % testimonials.length), 6000);
+    if (count < 2) return;
+    const id = setInterval(() => setI((x) => (x + 1) % count), 6000);
     return () => clearInterval(id);
-  }, []);
-  const t = testimonials[i];
+  }, [count]);
+  const t = testimonials[i % Math.max(count, 1)];
+  if (!t) return null;
 
   return (
     <div className="flex h-full flex-col p-7 sm:p-10">
@@ -60,7 +64,9 @@ export default function WorkshopContact({ w }: { w: Pick<WorkshopContent, "conta
     const res = await submitContact({
       name: String(data.get("name") ?? ""),
       email: String(data.get("email") ?? ""),
-      message: `[${w.seo.title}] ${String(data.get("message") ?? "")}${nda}`,
+      message: `${String(data.get("message") ?? "")}${nda}`,
+      kind: w.seo.title === "Partner application" ? "partner" : "contact",
+      meta: { Page: w.seo.title },
     });
     setStatus(res.ok ? "done" : "error");
     setMessage(res.message);

@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { expertiseMenu, industriesMenu, nav, servicesMenu } from "@/lib/site";
+import { useShared } from "@/lib/content/client";
 import AiMegaMenu from "./AiMegaMenu";
 import MegaMenu from "./MegaMenu";
 import ColumnsMegaMenu from "./ColumnsMegaMenu";
@@ -30,6 +30,7 @@ function Sparkles() {
 }
 
 export default function Header() {
+  const { nav, servicesMenu, industriesMenu, expertiseMenu } = useShared().navigation;
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openGroup, setOpenGroup] = useState<string | null>(null);
   const [megaOpen, setMegaOpen] = useState<null | "products" | "ai" | "services" | "industries" | "expertise" | "company" | "blog">(null);

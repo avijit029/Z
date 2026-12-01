@@ -6,17 +6,19 @@ import Challenge from "@/components/Challenge";
 import Community from "@/components/Community";
 import RolesHub from "@/components/RolesHub";
 import Showcase from "@/components/Showcase";
+import { getContent } from "@/lib/content";
 
-export default function HomePage() {
+export default async function HomePage() {
+  const { home } = await getContent();
   return (
     <>
       <Header />
       <main>
-        <Hero />
+        <Hero hero={home.hero} clientLogos={home.clientLogos} />
         <Challenge />
-        <LiveFeed />
+        <LiveFeed liveFeed={home.liveFeed} />
         <Community />
-        <RolesHub />
+        <RolesHub roles={home.roles} />
         <Showcase />
       </main>
       <Footer />

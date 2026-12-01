@@ -2,18 +2,18 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { liveFeed } from "@/lib/site";
+import type { Content } from "@/lib/content";
 import { icons } from "./icons";
 
 /* ------------------------------------------------------------------ */
 /* Orbit geometry (percent of a square stage)                          */
 /* ------------------------------------------------------------------ */
 
-const nodes = liveFeed.events.map((_, i) => {
+function nodePos(i: number) {
   const angle = (-90 + i * 60) * (Math.PI / 180);
   const r = i % 2 === 0 ? 40 : 33;
   return { x: 50 + r * Math.cos(angle), y: 50 + r * Math.sin(angle) };
-});
+}
 
 /* Timeline for one event (ms) */
 const T = { card: 800, press: 2600, resolved: 3200, next: 6200 };
@@ -35,7 +35,8 @@ function Check({ className = "" }: { className?: string }) {
   );
 }
 
-export default function LiveFeed() {
+export default function LiveFeed({ liveFeed }: { liveFeed: Content["home"]["liveFeed"] }) {
+  const eventCount = Math.max(liveFeed.events.length, 1);
   const [active, setActive] = useState(0);
   const [stage, setStage] = useState<Stage>(0);
   const [cycle, setCycle] = useState(0);
@@ -64,13 +65,13 @@ export default function LiveFeed() {
         setTimeout(() => {
           const done = activeRef.current;
           setHistory((h) => [done, ...h.filter((x) => x !== done)].slice(0, 2));
-          setActive((a) => (a + 1) % liveFeed.events.length);
+          setActive((a) => (a + 1) % eventCount);
           setCycle((c) => c + 1);
         }, T.next),
       );
     }
     return () => timers.forEach(clearTimeout);
-  }, [cycle, paused]);
+  }, [cycle, paused, eventCount]);
 
   function select(i: number) {
     if (i === active) return;
@@ -80,7 +81,7 @@ export default function LiveFeed() {
   }
 
   const ev = liveFeed.events[active];
-  const node = nodes[active];
+  const node = nodePos(active);
 
   return (
     <section className="mx-auto w-full max-w-[1440px] px-5 pb-10 pt-6 sm:px-8 sm:pb-14 xl:px-16">
@@ -152,7 +153,7 @@ export default function LiveFeed() {
             {/* event nodes */}
             {liveFeed.events.map((e, i) => {
               const on = i === active;
-              const n = nodes[i];
+              const n = nodePos(i);
               return (
                 <button
                   key={e.short}

@@ -1,23 +1,29 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import ServicePage, { serviceMetadata } from "@/components/services/ServicePage";
-import { expertise, expertiseBySlug, expertiseCollection } from "@/lib/expertise";
+import { getContent } from "@/lib/content";
+import { collectionsOf } from "@/lib/content/helpers";
 
 type Props = { params: Promise<{ slug: string }> };
 
-// pre-render every expertise page at build time (static HTML = best for SEO)
-export function generateStaticParams() {
-  return expertise.map((s) => ({ slug: s.slug }));
+async function load(slug?: string) {
+  const content = await getContent();
+  const c = collectionsOf(content).expertise;
+  return { c, s: slug ? c.pages.find((p) => p.slug === slug) : undefined, site: content.site };
 }
-export const dynamicParams = false;
+
+// pre-render known pages at build time; pages added later in the CMS render on first visit
+export async function generateStaticParams() {
+  return (await load()).c.pages.map((s) => ({ slug: s.slug }));
+}
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const s = expertiseBySlug((await params).slug);
-  return s ? serviceMetadata(s, expertiseCollection) : {};
+  const { s, c, site } = await load((await params).slug);
+  return s ? serviceMetadata(s, c, site) : {};
 }
 
 export default async function Page({ params }: Props) {
-  const s = expertiseBySlug((await params).slug);
+  const { s, c } = await load((await params).slug);
   if (!s) notFound();
-  return <ServicePage s={s} c={expertiseCollection} />;
+  return <ServicePage s={s} c={c} />;
 }

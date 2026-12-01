@@ -3,25 +3,28 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import PostCard from "@/components/blog/PostCard";
 import { Container, CtaBand, Glyph, PageHero, PageShell } from "@/components/company/ui";
-import { blogCategories, blogCategoryBySlug, postsIn } from "@/lib/blog";
+import { getContent } from "@/lib/content";
+import { postsInOf } from "@/lib/content/helpers";
 
 type Props = { params: Promise<{ slug: string }> };
 
-export function generateStaticParams() {
-  return blogCategories.map((c) => ({ slug: c.slug }));
+export async function generateStaticParams() {
+  return (await getContent()).blogCategories.map((c) => ({ slug: c.slug }));
 }
-export const dynamicParams = false;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const c = blogCategoryBySlug((await params).slug);
+  const slug = (await params).slug;
+  const c = (await getContent()).blogCategories.find((x) => x.slug === slug);
   return c ? { title: `${c.title} — Blog`, description: c.intro, alternates: { canonical: `/blog/category/${c.slug}` } } : {};
 }
 
 export default async function BlogCategoryPage({ params }: Props) {
-  const c = blogCategoryBySlug((await params).slug);
+  const slug = (await params).slug;
+  const content = await getContent();
+  const c = content.blogCategories.find((x) => x.slug === slug);
   if (!c) notFound();
-  const posts = postsIn(c.slug);
-  const others = blogCategories.filter((x) => x.slug !== c.slug);
+  const posts = postsInOf(content, c.slug);
+  const others = content.blogCategories.filter((x) => x.slug !== c.slug);
 
   return (
     <PageShell>
@@ -46,7 +49,7 @@ export default async function BlogCategoryPage({ params }: Props) {
         <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {posts.map((p) => (
             <li key={p.href}>
-              <PostCard p={p} />
+              <PostCard p={p} cat={c} />
             </li>
           ))}
         </ul>

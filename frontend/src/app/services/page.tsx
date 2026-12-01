@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import CollectionIndex from "@/components/services/CollectionIndex";
-import { serviceCollection } from "@/lib/services";
+import { getContent } from "@/lib/content";
+import { collectionsOf } from "@/lib/content/helpers";
 
 export const metadata: Metadata = {
   title: "Services",
@@ -8,10 +9,11 @@ export const metadata: Metadata = {
   alternates: { canonical: "/services" },
 };
 
-export default function ServicesIndex() {
+export default async function ServicesIndex() {
+  const c = collectionsOf(await getContent()).services;
   return (
     <CollectionIndex
-      c={serviceCollection}
+      c={c}
       title={<>Everything you need to <span className="text-gradient">design, build and scale</span> your product</>}
       text="Mobile and web development, design, quality assurance, DevOps and expert teams — pick one service or let us handle the whole journey."
     />

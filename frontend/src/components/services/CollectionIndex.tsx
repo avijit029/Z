@@ -25,6 +25,7 @@ export default function CollectionIndex({ c, title, text }: { c: Collection; tit
         <div className="mx-auto w-full max-w-[1280px] space-y-16 px-5 py-16 sm:px-8 sm:py-20">
           {c.groups.map((g) => {
             const pages = c.pages.filter((s) => s.group === g);
+            if (!pages.length) return null;
             return (
               <section key={g} aria-labelledby={`g-${g}`}>
                 <h2 id={`g-${g}`} className="flex items-center gap-3 text-2xl font-semibold text-ink sm:text-3xl">

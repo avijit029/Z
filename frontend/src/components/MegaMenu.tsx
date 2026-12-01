@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { productsMenu } from "@/lib/site";
+import { useShared } from "@/lib/content/client";
 import { icons } from "./icons";
 
 function Icon({ name, className = "", color = "currentColor" }: { name: string; className?: string; color?: string }) {
@@ -34,7 +34,7 @@ function Group({ icon, title, href, links, onNavigate }: { icon: string; title: 
 }
 
 export default function MegaMenu({ onNavigate }: { onNavigate: () => void }) {
-  const { columns, panels, promo } = productsMenu;
+  const { columns, panels, promo } = useShared().navigation.productsMenu;
 
   return (
     <div className="grid gap-8 rounded-[24px] bg-white p-8 shadow-[0_40px_80px_-30px_rgba(29,21,48,0.45)] ring-1 ring-line xl:grid-cols-[1fr_1fr_1fr_0.95fr] xl:gap-10 xl:p-10">

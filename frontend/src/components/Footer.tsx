@@ -3,21 +3,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-import { insightHrefs } from "@/lib/blog";
-import { aiMenu, footer, siteConfig } from "@/lib/site";
+import { useShared } from "@/lib/content/client";
 import { icons } from "./icons";
 import { ArrowIcon } from "./ui";
 
-/** footer industry chips → industry pages */
-const footerIndustryHref: Record<string, string> = {
-  Healthcare: "/industries/ehr-emr-patient-portals",
-  Logistics: "/industries/warehouse-management",
-  FinTech: "/industries/fintech",
-  Marketplace: "/industries/marketplaces",
-  Retail: "/industries/retail",
-  Travel: "/industries/travel",
-  Education: "/industries/education",
-};
 
 function Icon({ name, className = "h-4 w-4" }: { name: string; className?: string }) {
   return (
@@ -35,6 +24,8 @@ const link = "text-sm text-white/65 transition hover:text-white";
 /* ------------------------------------------------------------------ */
 
 function ServicesExplorer() {
+  const { footer, navigation } = useShared();
+  const aiMenu = navigation.aiMenu;
   const [active, setActive] = useState(0);
   const group = footer.services[active];
 
@@ -107,6 +98,7 @@ function ServicesExplorer() {
 /* ------------------------------------------------------------------ */
 
 export default function Footer() {
+  const { footer, site: siteConfig } = useShared();
   return (
     <footer id="contact" className="relative scroll-mt-24 overflow-hidden bg-[#120b22] text-white">
       <div className="pointer-events-none absolute -left-40 top-20 h-96 w-96 rounded-full bg-brand-blue/20 blur-[120px]" />
@@ -145,7 +137,7 @@ export default function Footer() {
             <p className={heading}>Insights</p>
             <ul className="mt-4 space-y-2">
               {footer.insights.map((l) => (
-                <li key={l}><Link href={insightHrefs[l] ?? "/blog"} className={link}>{l}</Link></li>
+                <li key={l.label}><Link href={l.href} className={link}>{l.label}</Link></li>
               ))}
             </ul>
           </nav>
@@ -154,9 +146,9 @@ export default function Footer() {
             <p className={heading}>Industries</p>
             <ul className="mt-4 flex flex-wrap gap-2">
               {footer.industries.map((l) => (
-                <li key={l}>
-                  <Link href={footerIndustryHref[l] ?? "/industries"} className="inline-block rounded-full border border-white/15 px-3 py-1 text-[13px] text-white/70 transition hover:border-brand-orange hover:text-white">
-                    {l}
+                <li key={l.label}>
+                  <Link href={l.href} className="inline-block rounded-full border border-white/15 px-3 py-1 text-[13px] text-white/70 transition hover:border-brand-orange hover:text-white">
+                    {l.label}
                   </Link>
                 </li>
               ))}

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { aiMenu } from "@/lib/site";
+import { useShared } from "@/lib/content/client";
 import { icons } from "./icons";
 
 const toolColors = ["#d97757", "#1d1530", "#5b1fa8", "#ff7a1a", "#e0533a", "#0a4bb5"];
@@ -23,6 +23,7 @@ function Arrow() {
 }
 
 export default function AiMegaMenu({ onNavigate }: { onNavigate: () => void }) {
+  const { aiMenu } = useShared().navigation;
   return (
     <div className="overflow-hidden rounded-[28px] bg-white shadow-[0_40px_80px_-30px_rgba(29,21,48,0.45)] ring-1 ring-line">
       {/* service columns */}

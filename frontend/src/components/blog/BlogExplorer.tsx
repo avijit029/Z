@@ -1,11 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { blogCategories, type PostCard as Post } from "@/lib/blog";
+import type { BlogCategory, PostCard as Post } from "@/lib/blog";
 import PostCard from "./PostCard";
 
 /** Searchable, filterable grid of posts. */
-export default function BlogExplorer({ posts }: { posts: Post[] }) {
+export default function BlogExplorer({ posts, categories: blogCategories }: { posts: Post[]; categories: BlogCategory[] }) {
+  const catOf = (slug: string) => blogCategories.find((c) => c.slug === slug) ?? { ...{ color: "#5b1fa8", icon: "news", slug: "", title: "", text: "", intro: "" }, slug, title: slug };
   const [cat, setCat] = useState("all");
   const [q, setQ] = useState("");
   const query = q.trim().toLowerCase();
@@ -48,7 +49,7 @@ export default function BlogExplorer({ posts }: { posts: Post[] }) {
         <ul className="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {shown.map((p) => (
             <li key={p.href} className="cc-card-in">
-              <PostCard p={p} />
+              <PostCard p={p} cat={catOf(p.category)} />
             </li>
           ))}
         </ul>

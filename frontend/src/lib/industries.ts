@@ -29,9 +29,8 @@ const defaultStats: Service["stats"] = [
 const industryColor = new Map<string, string>();
 
 function industry(i: IndustryInput): Service {
-  const { color, ...rest } = i;
-  industryColor.set(i.slug, color);
-  return { process: industryProcess, stats: defaultStats, ...rest };
+  industryColor.set(i.slug, i.color);
+  return { process: industryProcess, stats: defaultStats, ...i };
 }
 
 export const industries: Service[] = [
@@ -928,7 +927,7 @@ export const industryCollection: Collection = {
   kind: "Industry software development",
   pages: industries,
   groups: ["HealthTech & MedTech", "Supply Chain & Logistics", "FinTech & Blockchain", "More Industries"],
-  theme: (s) => themeFor(industryColor.get(s.slug) ?? "#5b1fa8"),
+  theme: (s) => themeFor(s.color ?? industryColor.get(s.slug) ?? "#5b1fa8"),
   copy: {
     capabilities: { eyebrow: "Solutions we build", title: (s) => `${s.label} solutions` },
     stack: { eyebrow: "Standards & technology", title: "Compliance, integrations & stack", text: "The standards, platforms and tools we work with every day in this industry." },

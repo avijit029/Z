@@ -12,6 +12,10 @@ export type ContactPayload = {
   email: string;
   company?: string;
   message: string;
+  /** lead type shown in the CMS: contact, trial, demo, partner */
+  kind?: string;
+  /** structured extras (team size, preferred date…) */
+  meta?: Record<string, string>;
 };
 
 export async function submitContact(payload: ContactPayload): Promise<{ ok: boolean; message: string }> {

@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { showcase } from "@/lib/site";
+import type { Content } from "@/lib/content";
 
-type Story = (typeof showcase.stories)[number];
+type Story = Content["home"]["showcase"]["stories"][number];
 
 function Sparkline({ points, color, id }: { points: number[]; color: string; id: string }) {
   const w = 300;
@@ -90,8 +90,8 @@ function Card({ s, i }: { s: Story; i: number }) {
   );
 }
 
-export default function StoriesExplorer() {
-  const all = showcase.stories;
+export default function StoriesExplorer({ stories }: { stories: Story[] }) {
+  const all = stories;
   const industries = ["All", ...Array.from(new Set(all.map(industryOf)))];
   const [filter, setFilter] = useState("All");
   const [featured, ...rest] = all;

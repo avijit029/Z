@@ -30,6 +30,8 @@ export type Service = {
   process: { title: string; text: string }[];
   reasons: { title: string; text: string }[];
   faq: { q: string; a: string }[];
+  /** accent colour (industry pages) */
+  color?: string;
   /** optional "challenges we solve" section (used by industry pages) */
   challenges?: { problem: string; solution: string }[];
 };

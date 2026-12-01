@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { industryFilters, platformFilters, projects, showcaseIntro, techFilters, type Platform, type Project } from "@/lib/portfolio";
+import { platformFilters, type Platform, type Project } from "@/lib/portfolio";
+import type { Content } from "@/lib/content";
 import { ArrowIcon } from "../ui";
 import ProjectMockup from "./ProjectMockup";
 
@@ -92,7 +93,9 @@ function ProjectCard({ p }: { p: Project }) {
 
 const toggle = <T,>(list: T[], v: T) => (list.includes(v) ? list.filter((x) => x !== v) : [...list, v]);
 
-export default function PortfolioExplorer() {
+export default function PortfolioExplorer({ projects, showcaseIntro }: { projects: Project[]; showcaseIntro: Content["portfolio"]["showcaseIntro"] }) {
+  const techFilters = Array.from(new Set(projects.flatMap((p) => p.tech))).sort();
+  const industryFilters = Array.from(new Set(projects.map((p) => p.industry))).sort();
   const [tech, setTech] = useState<string | null>(null);
   const [industries, setIndustries] = useState<string[]>([]);
   const [platforms, setPlatforms] = useState<Platform[]>([]);
@@ -106,7 +109,7 @@ export default function PortfolioExplorer() {
           (industries.length === 0 || industries.includes(p.industry)) &&
           (platforms.length === 0 || platforms.some((pl) => p.platforms.includes(pl)))
       ),
-    [tech, industries, platforms]
+    [projects, tech, industries, platforms]
   );
 
   const activeCount = (tech ? 1 : 0) + industries.length + platforms.length;

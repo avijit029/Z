@@ -3,18 +3,18 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Seal from "@/components/company/Seal";
 import { Arrow, Check, Container, PageShell, formatDate } from "@/components/company/ui";
-import { pressKit, pressReleaseBySlug, pressReleases } from "@/lib/company";
-import { siteConfig } from "@/lib/site";
+import { getContent } from "@/lib/content";
 
 type Props = { params: Promise<{ slug: string }> };
 
-export function generateStaticParams() {
-  return pressReleases.map((p) => ({ slug: p.slug }));
+export async function generateStaticParams() {
+  return (await getContent()).pressReleases.map((p) => ({ slug: p.slug }));
 }
-export const dynamicParams = false;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const p = pressReleaseBySlug((await params).slug);
+  const { pressReleases, site: siteConfig } = await getContent();
+  const slug = (await params).slug;
+  const p = pressReleases.find((x) => x.slug === slug);
   if (!p) return {};
   return {
     title: p.title,
@@ -25,7 +25,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function PressReleasePage({ params }: Props) {
-  const p = pressReleaseBySlug((await params).slug);
+  const { pressReleases, pressKit, site: siteConfig } = await getContent();
+  const slug = (await params).slug;
+  const p = pressReleases.find((x) => x.slug === slug);
   if (!p) notFound();
   const others = pressReleases.filter((x) => x.slug !== p.slug);
 

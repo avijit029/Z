@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
-import { siteConfig } from "@/lib/site";
+import { getContent, type Content } from "@/lib/content";
 import type { WorkshopContent } from "@/lib/workshop";
 import WorkshopApproach from "./WorkshopApproach";
 import WorkshopCases from "./WorkshopCases";
@@ -13,7 +13,7 @@ import WorkshopHero from "./WorkshopHero";
 import WorkshopWhy from "./WorkshopWhy";
 
 /** Page metadata for a workshop route. */
-export function workshopMetadata(w: WorkshopContent): Metadata {
+export function workshopMetadata(w: WorkshopContent, siteConfig: Content["site"]): Metadata {
   return {
     title: w.seo.title,
     description: w.seo.description,
@@ -27,7 +27,7 @@ export function workshopMetadata(w: WorkshopContent): Metadata {
   };
 }
 
-function structuredData(w: WorkshopContent) {
+function structuredData(w: WorkshopContent, siteConfig: Content["site"]) {
   const url = `${siteConfig.url}${w.path}`;
   const data: Record<string, unknown>[] = [
     {
@@ -65,10 +65,11 @@ function structuredData(w: WorkshopContent) {
 }
 
 /** Full workshop page — sections render only when their content exists. */
-export default function WorkshopPage({ w }: { w: WorkshopContent }) {
+export default async function WorkshopPage({ w }: { w: WorkshopContent }) {
+  const siteConfig = (await getContent()).site;
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData(w)) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData(w, siteConfig)) }} />
       <Header />
       <main>
         <WorkshopHero w={w} />

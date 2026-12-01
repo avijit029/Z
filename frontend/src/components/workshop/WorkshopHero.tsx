@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { clientLogos } from "@/lib/site";
+import { getContent } from "@/lib/content";
 import type { WorkshopContent } from "@/lib/workshop";
 import { icons } from "../icons";
 
@@ -21,7 +21,8 @@ export function Sparkle({ className = "" }: { className?: string }) {
 
 const logoColors = ["#0a4bb5", "#5b1fa8", "#1d1530", "#ff7a1a", "#6d0f87", "#0a4bb5", "#1d1530", "#8a2be2"];
 
-export default function WorkshopHero({ w }: { w: WorkshopContent }) {
+export default async function WorkshopHero({ w }: { w: WorkshopContent }) {
+  const { clientLogos } = (await getContent()).home;
   const h = w.hero;
   return (
     <>

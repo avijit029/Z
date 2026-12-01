@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { roles } from "@/lib/site";
+import type { Content } from "@/lib/content";
 import { icons } from "./icons";
 
 /* ------------------------------------------------------------------ */
@@ -22,8 +22,8 @@ function hubY(x: number, side: "top" | "bottom") {
 
 // hub → role card paths
 const startXs = [556, 578, 600, 622, 644];
-const upPaths = roles.items.map((_, i) => {
-  const cx = (i + 0.5) * (W / roles.items.length);
+function upPath(i: number, count: number) {
+  const cx = (i + 0.5) * (W / count);
   const sx = startXs[i];
   const sy = hubY(sx, "top") - 2;
   if (i === 2) return `M${sx} ${sy} V18`;
@@ -31,7 +31,7 @@ const upPaths = roles.items.map((_, i) => {
   const r = 16;
   const dir = cx < sx ? -1 : 1;
   return `M${sx} ${sy} V${lvl + r} Q${sx} ${lvl} ${sx + dir * r} ${lvl} H${cx - dir * r} Q${cx} ${lvl} ${cx} ${lvl - r} V18`;
-});
+}
 
 // data source → hub paths (keyed by source label)
 const inPaths: Record<string, string> = {
@@ -81,7 +81,8 @@ function ArrowUpRight() {
   );
 }
 
-export default function RolesHub() {
+export default function RolesHub({ roles }: { roles: Content["home"]["roles"] }) {
+  const upPaths = roles.items.map((_, i) => upPath(i, roles.items.length));
   const [hover, setHover] = useState<number | null>(null);
 
   return (

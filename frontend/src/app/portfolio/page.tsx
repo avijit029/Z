@@ -4,6 +4,7 @@ import Header from "@/components/Header";
 import AiBanner from "@/components/portfolio/AiBanner";
 import PortfolioExplorer from "@/components/portfolio/PortfolioExplorer";
 import PortfolioHero from "@/components/portfolio/PortfolioHero";
+import { getContent } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Portfolio",
@@ -11,14 +12,15 @@ export const metadata: Metadata = {
   alternates: { canonical: "/portfolio" },
 };
 
-export default function PortfolioPage() {
+export default async function PortfolioPage() {
+  const { projects, portfolio } = await getContent();
   return (
     <>
       <Header />
       <main>
         <PortfolioHero />
         <AiBanner />
-        <PortfolioExplorer />
+        <PortfolioExplorer projects={projects} showcaseIntro={portfolio.showcaseIntro} />
       </main>
       <Footer />
     </>

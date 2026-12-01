@@ -124,7 +124,17 @@ export default function QueryModal() {
       mode === "demo" && get("date") && `Preferred date: ${get("date")} (${slot})`,
       get("message") && `\n${get("message")}`,
     ].filter(Boolean);
-    const res = await submitContact({ name: get("name"), email: get("email"), company: get("company"), message: lines.join("\n") });
+    const meta: Record<string, string> = { "Team size": size, Interest: interest };
+    if (get("phone")) meta.Phone = get("phone");
+    if (mode === "demo" && get("date")) meta["Preferred time"] = `${get("date")} (${slot})`;
+    const res = await submitContact({
+      name: get("name"),
+      email: get("email"),
+      company: get("company"),
+      message: get("message") || lines.join("\n"),
+      kind: mode,
+      meta,
+    });
     if (res.ok) {
       setStatus("done");
       form.reset();

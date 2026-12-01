@@ -1,12 +1,15 @@
 import Link from "next/link";
-import { industryFilters, portfolioHero, projects, techFilters } from "@/lib/portfolio";
+import { getContent } from "@/lib/content";
 import { ArrowIcon } from "../ui";
 import ProjectMockup from "./ProjectMockup";
 
-const collage = [projects[1], projects[0], projects[3]]; // browser · phone · browser
 
-export default function PortfolioHero() {
-  const h = portfolioHero;
+export default async function PortfolioHero() {
+  const { portfolio, projects } = await getContent();
+  const h = portfolio.portfolioHero;
+  const collage = [projects[1], projects[0], projects[3]].filter(Boolean); // browser · phone · browser
+  const industryFilters = Array.from(new Set(projects.map((p) => p.industry)));
+  const techFilters = Array.from(new Set(projects.flatMap((p) => p.tech)));
   // counts are derived from the page's own data, not marketing claims
   const facts = [
     { value: projects.length, label: "Featured projects" },

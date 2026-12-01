@@ -1,9 +1,9 @@
 import Link from "next/link";
-import { showcase } from "@/lib/site";
+import { getContent, type Content } from "@/lib/content";
 import { ArrowIcon } from "./ui";
 
-type Work = (typeof showcase.work)[number];
-type Story = (typeof showcase.stories)[number];
+type Work = Content["home"]["showcase"]["work"][number];
+type Story = Content["home"]["showcase"]["stories"][number];
 
 /* ------------------------------------------------------------------ */
 /* Shared bits                                                         */
@@ -131,7 +131,7 @@ function AreaChart({ points, color, id }: { points: number[]; color: string; id:
   );
 }
 
-function StoryCard({ s, copy }: { s: Story; copy: number }) {
+function StoryCard({ s, copy, href }: { s: Story; copy: number; href: string }) {
   return (
     <article className="group relative w-[260px] shrink-0 overflow-hidden rounded-2xl border border-white bg-white shadow-[0_18px_40px_-24px_rgba(29,21,48,0.45)] transition duration-300 hover:-translate-y-1.5 sm:w-[290px]">
       <BrowserBar dark label={`${slug(s.client)}.zinopha.app/results`} />
@@ -168,7 +168,7 @@ function StoryCard({ s, copy }: { s: Story; copy: number }) {
 
         <div className="mt-auto flex items-center justify-between border-t border-line pt-2">
           <span className="text-[11px] font-semibold text-ink">{s.client}</span>
-          <Link href={showcase.storiesCta.href} className="inline-flex items-center gap-1 text-[11px] font-semibold text-brand-violet">
+          <Link href={href} className="inline-flex items-center gap-1 text-[11px] font-semibold text-brand-violet">
             Read story <ArrowIcon className="h-3 w-3 transition group-hover:translate-x-0.5" />
           </Link>
         </div>
@@ -187,7 +187,8 @@ function StoryCard({ s, copy }: { s: Story; copy: number }) {
 /* Section                                                             */
 /* ------------------------------------------------------------------ */
 
-export default function Showcase() {
+export default async function Showcase() {
+  const { showcase } = (await getContent()).home;
   return (
     <section id="showcase" className="scroll-mt-24 bg-[linear-gradient(180deg,#fff_0%,#faf6f2_18%,#f6f1fb_100%)] py-12 sm:py-16">
       <div className="mx-auto w-full max-w-[1440px] px-5 sm:px-8 xl:px-16">
@@ -234,7 +235,7 @@ export default function Showcase() {
           {[0, 1].map((copy) => (
             <div key={copy} className="flex gap-6 pr-6" aria-hidden={copy === 1} inert={copy === 1}>
               {showcase.stories.map((s) => (
-                <StoryCard key={`${copy}-${s.client}`} s={s} copy={copy} />
+                <StoryCard key={`${copy}-${s.client}`} s={s} copy={copy} href={showcase.storiesCta.href} />
               ))}
             </div>
           ))}

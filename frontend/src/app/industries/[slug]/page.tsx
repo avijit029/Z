@@ -1,23 +1,29 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import ServicePage, { serviceMetadata } from "@/components/services/ServicePage";
-import { industries, industryBySlug, industryCollection } from "@/lib/industries";
+import { getContent } from "@/lib/content";
+import { collectionsOf } from "@/lib/content/helpers";
 
 type Props = { params: Promise<{ slug: string }> };
 
-// pre-render every industry page at build time (static HTML = best for SEO)
-export function generateStaticParams() {
-  return industries.map((s) => ({ slug: s.slug }));
+async function load(slug?: string) {
+  const content = await getContent();
+  const c = collectionsOf(content).industries;
+  return { c, s: slug ? c.pages.find((p) => p.slug === slug) : undefined, site: content.site };
 }
-export const dynamicParams = false;
+
+// pre-render known pages at build time; pages added later in the CMS render on first visit
+export async function generateStaticParams() {
+  return (await load()).c.pages.map((s) => ({ slug: s.slug }));
+}
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const s = industryBySlug((await params).slug);
-  return s ? serviceMetadata(s, industryCollection) : {};
+  const { s, c, site } = await load((await params).slug);
+  return s ? serviceMetadata(s, c, site) : {};
 }
 
 export default async function Page({ params }: Props) {
-  const s = industryBySlug((await params).slug);
+  const { s, c } = await load((await params).slug);
   if (!s) notFound();
-  return <ServicePage s={s} c={industryCollection} />;
+  return <ServicePage s={s} c={c} />;
 }

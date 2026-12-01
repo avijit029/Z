@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import FaqExplorer from "@/components/company/FaqExplorer";
 import { CtaBand, PageHero, PageShell } from "@/components/company/ui";
-import { faqCategories } from "@/lib/company";
+import { getContent } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "FAQ",
@@ -9,7 +9,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/faq" },
 };
 
-export default function FaqPage() {
+export default async function FaqPage() {
+  const { faqCategories } = await getContent();
   return (
     <PageShell
       jsonLd={{

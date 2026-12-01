@@ -1,52 +1,31 @@
 import type { MetadataRoute } from "next";
-import { aiPages } from "@/lib/ai-pages";
-import { articles, blogCategories } from "@/lib/blog";
-import { pressReleases } from "@/lib/company";
-import { expertise, expertiseCollection } from "@/lib/expertise";
-import { industries, industryCollection } from "@/lib/industries";
-import { servicePath, services } from "@/lib/services";
-import { siteConfig } from "@/lib/site";
+import { getContent } from "@/lib/content";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+type Entry = MetadataRoute.Sitemap[number];
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const c = await getContent();
+  const base = c.site.url;
+  const now = new Date();
+  const page = (path: string, priority: number, changeFrequency: Entry["changeFrequency"] = "monthly", lastModified: Date = now): Entry => ({
+    url: `${base}${path}`,
+    lastModified,
+    changeFrequency,
+    priority,
+  });
+
   return [
-    { url: siteConfig.url, lastModified: new Date(), changeFrequency: "weekly", priority: 1 },
-    { url: `${siteConfig.url}/portfolio`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
-    { url: `${siteConfig.url}/services`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.9 },
-    ...services.map((s) => ({
-      url: `${siteConfig.url}${servicePath(s)}`,
-      lastModified: new Date(),
-      changeFrequency: "monthly" as const,
-      priority: 0.8,
-    })),
-    { url: `${siteConfig.url}${industryCollection.base}`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.9 },
-    ...industries.map((s) => ({
-      url: `${siteConfig.url}${industryCollection.base}/${s.slug}`,
-      lastModified: new Date(),
-      changeFrequency: "monthly" as const,
-      priority: 0.8,
-    })),
-    { url: `${siteConfig.url}${expertiseCollection.base}`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.9 },
-    ...expertise.map((s) => ({
-      url: `${siteConfig.url}${expertiseCollection.base}/${s.slug}`,
-      lastModified: new Date(),
-      changeFrequency: "monthly" as const,
-      priority: 0.8,
-    })),
-    ...["/about", "/customer-stories", "/faq", "/press", "/partners", "/careers"].map((path) => ({
-      url: `${siteConfig.url}${path}`,
-      lastModified: new Date(),
-      changeFrequency: "monthly" as const,
-      priority: 0.7,
-    })),
-    ...pressReleases.map((p) => ({ url: `${siteConfig.url}/press/${p.slug}`, lastModified: new Date(p.date), changeFrequency: "yearly" as const, priority: 0.5 })),
-    { url: `${siteConfig.url}/blog`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.8 },
-    ...blogCategories.map((c) => ({ url: `${siteConfig.url}/blog/category/${c.slug}`, lastModified: new Date(), changeFrequency: "weekly" as const, priority: 0.6 })),
-    ...articles.map((a) => ({ url: `${siteConfig.url}/blog/${a.slug}`, lastModified: new Date(a.date), changeFrequency: "monthly" as const, priority: 0.6 })),
-    ...aiPages.map((p) => ({
-      url: `${siteConfig.url}${p.content.path}`,
-      lastModified: new Date(),
-      changeFrequency: "monthly" as const,
-      priority: 0.8,
-    })),
+    page("", 1, "weekly"),
+    page("/portfolio", 0.8),
+    ...["/services", "/industries", "/expertise"].map((p) => page(p, 0.9)),
+    ...c.services.map((s) => page(`/services/${s.slug}`, 0.8)),
+    ...c.industries.map((s) => page(`/industries/${s.slug}`, 0.8)),
+    ...c.expertise.map((s) => page(`/expertise/${s.slug}`, 0.8)),
+    ...["/about", "/customer-stories", "/faq", "/press", "/partners", "/careers"].map((p) => page(p, 0.7)),
+    ...c.pressReleases.map((p) => page(`/press/${p.slug}`, 0.5, "yearly", new Date(p.date))),
+    page("/blog", 0.8, "weekly"),
+    ...c.blogCategories.map((b) => page(`/blog/category/${b.slug}`, 0.6, "weekly")),
+    ...c.articles.map((a) => page(`/blog/${a.slug}`, 0.6, "monthly", new Date(a.date))),
+    ...c.aiPages.map((p) => page(p.content.path, 0.8)),
   ];
 }

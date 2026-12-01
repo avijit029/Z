@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import StoriesExplorer from "@/components/company/StoriesExplorer";
 import { Container, CtaBand, Heading, PageHero, PageShell } from "@/components/company/ui";
-import { showcase, testimonials } from "@/lib/site";
+import { getContent, type Content } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Customer Stories",
@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 };
 
 // PLACEHOLDER — stories come from `showcase.stories` in lib/site.ts and are illustrative
-function MetricStack() {
+function MetricStack({ showcase }: { showcase: Content["home"]["showcase"] }) {
   const top = showcase.stories.slice(0, 3);
   return (
     <div className="relative mx-auto h-[400px] w-full max-w-[420px]">
@@ -29,7 +29,8 @@ function MetricStack() {
   );
 }
 
-export default function CustomerStoriesPage() {
+export default async function CustomerStoriesPage() {
+  const { showcase, testimonials } = (await getContent()).home;
   return (
     <PageShell>
       <PageHero
@@ -43,10 +44,10 @@ export default function CustomerStoriesPage() {
         subtitle="See how growing businesses use Zinopha to cut costs, automate repetitive work, pass audits and make faster decisions."
         primary={{ label: "Get results like these", href: "#contact" }}
         secondary={{ label: "See our portfolio", href: "/portfolio" }}
-        aside={<MetricStack />}
+        aside={<MetricStack showcase={showcase} />}
       />
 
-      <StoriesExplorer />
+      <StoriesExplorer stories={showcase.stories} />
 
       <section className="px-3 sm:px-5">
         <div className="mx-auto max-w-[1440px] rounded-[28px] bg-soft py-16 sm:rounded-[40px] sm:py-20">

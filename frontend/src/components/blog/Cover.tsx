@@ -1,4 +1,4 @@
-import { blogCategoryBySlug } from "@/lib/blog";
+import type { BlogCategory } from "@/lib/blog";
 import { Glyph } from "../company/ui";
 
 function hash(s: string) {
@@ -8,8 +8,7 @@ function hash(s: string) {
 }
 
 /** Generated cover art for a post — category colour, pattern and icon; no images needed. */
-export default function Cover({ category, title, className = "", big = false }: { category: string; title: string; className?: string; big?: boolean }) {
-  const c = blogCategoryBySlug(category)!;
+export default function Cover({ cat: c, title, className = "", big = false }: { cat: Pick<BlogCategory, "color" | "icon">; title: string; className?: string; big?: boolean }) {
   const h = hash(title);
   const angle = 110 + (h % 70);
   const shapes = [0, 1, 2].map((i) => ({ x: (h >> (i * 4)) % 80, y: (h >> (i * 5 + 2)) % 70, r: 60 + ((h >> (i * 3)) % 70) }));

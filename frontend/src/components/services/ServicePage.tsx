@@ -5,13 +5,13 @@ import Header from "@/components/Header";
 import WorkshopContact from "@/components/workshop/WorkshopContact";
 import WorkshopFaq from "@/components/workshop/WorkshopFaq";
 import type { Collection, Service } from "@/lib/services";
-import { siteConfig } from "@/lib/site";
+import { getContent, type Content } from "@/lib/content";
 import { icons } from "../icons";
 import ServiceVisual from "./ServiceVisual";
 
 const CONTACT_ID = "workshop-contact";
 
-export function serviceMetadata(s: Service, c: Collection): Metadata {
+export function serviceMetadata(s: Service, c: Collection, siteConfig: Content["site"]): Metadata {
   const path = `${c.base}/${s.slug}`;
   return {
     title: s.title,
@@ -21,7 +21,7 @@ export function serviceMetadata(s: Service, c: Collection): Metadata {
   };
 }
 
-function structuredData(s: Service, c: Collection) {
+function structuredData(s: Service, c: Collection, siteConfig: Content["site"]) {
   const url = `${siteConfig.url}${c.base}/${s.slug}`;
   return [
     {
@@ -348,10 +348,11 @@ export function ServiceCard({ s, c }: { s: Service; c: Collection }) {
 
 /* ------------------------------------------------------------------ */
 
-export default function ServicePage({ s, c }: { s: Service; c: Collection }) {
+export default async function ServicePage({ s, c }: { s: Service; c: Collection }) {
+  const siteConfig = (await getContent()).site;
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData(s, c)) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData(s, c, siteConfig)) }} />
       <Header />
       <main>
         <Hero s={s} c={c} />

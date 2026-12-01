@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { community } from "@/lib/site";
+import { getContent } from "@/lib/content";
 import { icons } from "./icons";
 
 function Icon({ name, className = "" }: { name: string; className?: string }) {
@@ -10,7 +10,8 @@ function Icon({ name, className = "" }: { name: string; className?: string }) {
   );
 }
 
-export default function Community() {
+export default async function Community() {
+  const { community } = (await getContent()).home;
   return (
     <section id="community" className="relative scroll-mt-24 overflow-hidden bg-hero-pastel py-16 sm:py-20">
       <div className="mx-auto w-full max-w-[1440px] px-5 sm:px-8 xl:px-16">

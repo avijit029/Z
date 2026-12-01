@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { aiBanner } from "@/lib/portfolio";
+import { getContent } from "@/lib/content";
 import { icons } from "../icons";
 import { ArrowIcon } from "../ui";
 
@@ -12,8 +12,8 @@ const traces = [
 
 const orbit = ["globe", "code", "cloud", "database", "lock", "chat"];
 
-export default function AiBanner() {
-  const b = aiBanner;
+export default async function AiBanner() {
+  const b = (await getContent()).portfolio.aiBanner;
   return (
     <section className="mx-auto w-full max-w-[1440px] px-5 pt-14 sm:px-8 xl:px-16">
       <div className="relative overflow-hidden rounded-[28px] bg-[linear-gradient(110deg,#2a0d55_0%,#1a1454_45%,#0b2a6b_100%)] px-6 py-10 text-white sm:px-10 lg:py-12">

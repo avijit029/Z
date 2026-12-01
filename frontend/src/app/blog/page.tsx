@@ -3,7 +3,8 @@ import Link from "next/link";
 import BlogExplorer from "@/components/blog/BlogExplorer";
 import Cover from "@/components/blog/Cover";
 import { Arrow, Container, CtaBand, Glyph, Heading, PageHero, PageShell, formatDate } from "@/components/company/ui";
-import { allPosts, blogCategories, blogCategoryBySlug, postsIn } from "@/lib/blog";
+import { getContent } from "@/lib/content";
+import { allPostsOf, categoryOf, postsInOf } from "@/lib/content/helpers";
 
 export const metadata: Metadata = {
   title: "Blog",
@@ -11,9 +12,13 @@ export const metadata: Metadata = {
   alternates: { canonical: "/blog" },
 };
 
-export default function BlogPage() {
-  const featured = allPosts.find((p) => p.category !== "zinopha-news")!;
-  const fc = blogCategoryBySlug(featured.category)!;
+export default async function BlogPage() {
+  const content = await getContent();
+  const blogCategories = content.blogCategories;
+  const allPosts = allPostsOf(content);
+  const postsIn = (slug: string) => postsInOf(content, slug);
+  const featured = allPosts.find((p) => p.category !== "zinopha-news") ?? allPosts[0];
+  const fc = categoryOf(content, featured?.category ?? "");
   return (
     <PageShell>
       <PageHero
@@ -43,7 +48,7 @@ export default function BlogPage() {
       {/* featured */}
       <Container className="pt-16 sm:pt-20">
         <Link href={featured.href} className="group grid overflow-hidden rounded-[32px] ring-1 ring-line transition hover:shadow-[0_40px_80px_-40px_rgba(29,21,48,0.5)] lg:grid-cols-[1.2fr_1fr]">
-          <Cover category={featured.category} title={featured.title} big className="min-h-[280px]" />
+          <Cover cat={fc} title={featured.title} big className="min-h-[280px]" />
           <div className="flex flex-col justify-center p-8 sm:p-12">
             <p className="flex flex-wrap items-center gap-3 text-sm">
               <span className="rounded-full bg-brand-gradient px-3 py-1 font-semibold text-white">Featured</span>
@@ -90,7 +95,7 @@ export default function BlogPage() {
       <Container className="py-16 sm:py-20">
         <Heading eyebrow="Latest" title="All articles" />
         <div className="mt-10">
-          <BlogExplorer posts={allPosts} />
+          <BlogExplorer posts={allPosts} categories={blogCategories} />
         </div>
       </Container>
 

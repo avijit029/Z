@@ -1,13 +1,12 @@
 import Link from "next/link";
-import { blogCategoryBySlug, type PostCard as Post } from "@/lib/blog";
+import type { BlogCategory, PostCard as Post } from "@/lib/blog";
 import { Arrow, formatDate } from "../company/ui";
 import Cover from "./Cover";
 
-export default function PostCard({ p }: { p: Post }) {
-  const c = blogCategoryBySlug(p.category)!;
+export default function PostCard({ p, cat: c }: { p: Post; cat: BlogCategory }) {
   return (
     <Link href={p.href} className="group flex h-full flex-col overflow-hidden rounded-[26px] bg-white ring-1 ring-line transition duration-300 hover:-translate-y-1 hover:shadow-[0_30px_60px_-34px_rgba(29,21,48,0.5)]">
-      <Cover category={p.category} title={p.title} className="h-44 transition duration-500 group-hover:saturate-150" />
+      <Cover cat={c} title={p.title} className="h-44 transition duration-500 group-hover:saturate-150" />
       <div className="flex flex-1 flex-col p-6">
         <p className="flex items-center gap-2 text-[13px]">
           <span className="font-semibold" style={{ color: c.color }}>{c.title}</span>

@@ -2,10 +2,11 @@
 
 import { useState } from "react";
 import { submitContact } from "@/lib/api";
-import { siteConfig } from "@/lib/site";
+import { useShared } from "@/lib/content/client";
 import { CheckIcon, Container } from "./ui";
 
 export default function Contact() {
+  const siteConfig = useShared().site;
   const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">("idle");
   const [message, setMessage] = useState("");
 

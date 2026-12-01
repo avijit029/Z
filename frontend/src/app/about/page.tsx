@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Container, CtaBand, Glyph, Heading, PageHero, PageShell } from "@/components/company/ui";
-import { about } from "@/lib/company";
-import { siteConfig, stats } from "@/lib/site";
+import { getContent } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "About Zinopha",
@@ -43,7 +42,9 @@ function OrbitVisual() {
   );
 }
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const { about, site: siteConfig, home } = await getContent();
+  const stats = home.stats;
   return (
     <PageShell
       jsonLd={{

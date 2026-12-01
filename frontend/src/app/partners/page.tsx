@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { Check, Container, Glyph, Heading, PageHero, PageShell } from "@/components/company/ui";
 import WorkshopContact from "@/components/workshop/WorkshopContact";
-import { partners } from "@/lib/company";
+import { getContent, type Content } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Partners",
@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/partners" },
 };
 
-function NetworkVisual() {
+function NetworkVisual({ partners }: { partners: Content["partners"] }) {
   const nodes = [
     { x: 15, y: 18 },
     { x: 85, y: 18 },
@@ -47,7 +47,8 @@ function NetworkVisual() {
   );
 }
 
-export default function PartnersPage() {
+export default async function PartnersPage() {
+  const { partners } = await getContent();
   return (
     <PageShell>
       <PageHero
@@ -61,7 +62,7 @@ export default function PartnersPage() {
         subtitle={partners.subtitle}
         primary={{ label: "Become a partner", href: "#workshop-contact" }}
         secondary={{ label: "Partnership types", href: "#types" }}
-        aside={<NetworkVisual />}
+        aside={<NetworkVisual partners={partners} />}
       />
 
       {/* types */}
